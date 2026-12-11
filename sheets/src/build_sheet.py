@@ -3,7 +3,7 @@ L=lambda f:open(f).read()
 def lines(f,a,b):return '\n'.join(open(f).read().split('\n')[a-1:b])
 op=L('v3_op.js').rstrip('\n')
 mine='\n'.join(L('sheet/'+f) for f in ['sh_rules5e.js','sh_core.js','sheet_dummy.js'] if os.path.exists('sheet/'+f))
-mine='\n'.join(L('sheet/'+f) for f in ['sh_rules5e.js','sh_core.js','sh_sheet.js','sh_build.js','sh_dm.js','sh_main.js','sh_prep.js','sh_fruitdb.js','sh_fruits.js','sh_lore.js','sh_monsdb.js','sh_lib.js','sh_offer.js','sh_turns.js','sh_spelldb.js','sh_cast.js','sh_real.js','sh_hunt.js','sh_res.js','sh_conds.js','sh_tablerules.js','sh_martial.js','sh_guns.js','sh_subs.js','sh_bextra.js','sh_econ.js','sh_lvl.js'])
+mine='\n'.join(L('sheet/'+f) for f in ['sh_rules5e.js','sh_core.js','sh_sheet.js','sh_build.js','sh_dm.js','sh_main.js','sh_prep.js','sh_fruitdb.js','sh_fruits.js','sh_lore.js','sh_monsdb.js','sh_lib.js','sh_offer.js','sh_turns.js','sh_spelldb.js','sh_cast.js','sh_real.js','sh_hunt.js','sh_res.js','sh_conds.js','sh_tablerules.js','sh_martial.js','sh_guns.js','sh_subs.js','sh_bextra.js','sh_econ.js','sh_lvl.js','sh_ddf5.js'])
 fimg=sorted(f[6:-5] for f in os.listdir('/home/claude/grand-line-table/art') if f.startswith('fruit_') and f.endswith('.webp'))
 mine='const OP_SPELL_LISTS='+open('oplists.json').read().replace('\n','')+';\n'+'const FRUIT_IMG='+__import__('json').dumps(fimg)+';\n'+mine
 js=op+'\n'+mine
