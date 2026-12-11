@@ -143,3 +143,13 @@ rollD20=(function(prev){return function(label,bonus,parts,opts){opts=opts||{};co
 // Silver Mist ends with a rest or when the fight ends
 restFor=(function(prev){return function(uid,kind){const c=SH.chars[uid];const r=prev(uid,kind);if(c&&c.mist)saveChar(uid,{mist:false});return r}})(restFor);
 onLog=(function(prev){return function(fresh){prev(fresh);const c=myChar();if(!c||!c.mist)return;if(fresh.some(e=>e.who==='DM'&&e.label==='The fight is over.'&&Date.now()-(e.t||Date.now())<60000))saveChar(SH.me,{mist:false})}})(onLog);
+// ================= Assassin (5e rogue): Assassinate gives advantage against foes that have not acted yet in the first round =================
+const isAssn=b=>!!b&&b.rules==='5e'&&b.cls==='rogue'&&/assassin/i.test(b.subclass||'');
+derive5=(function(prev){return function(b){const D=prev(b);if(!isAssn(b))return D;
+  const S={3:[['Bonus Proficiencies','Disguise kit and poisoner\'s kit.'],['Assassinate','Advantage on attacks against any creature that has not taken a turn in the fight yet (the sheet adds it in round 1). A hit against a surprised creature is a critical hit: your DM tells you when a target is surprised.']],
+    9:[['Infiltration Expertise','With 7 days and 25 gp you can build a false identity that holds up.']],13:[['Impostor','After 3 hours of study you can copy someone\'s speech, writing and manner; advantage on Deception to avoid being found out.']],
+    17:[['Death Strike','When you hit a surprised creature it makes a CON save (DC 8 + DEX + proficiency) or takes double damage.']]};
+  D.feats=D.feats.flatMap(f=>{const m=/feature \(level (\d+)\)$/.exec(f[0]);return m&&S[+m[1]]?S[+m[1]].map(x=>[x[0]+' (Assassin)',x[1]]):[f]});return D}})(derive5);
+rollD20=(function(prev){return function(label,bonus,parts,opts){opts=opts||{};const u=opts.uid;const c=u&&!opts.name&&SH.chars[u];if(!c||!isAssn(c.build)||(c.build.level||1)<3||!opts.tgt||!/ attack\b/.test(label)||/spell attack/.test(label))return prev(label,bonus,parts,opts);
+  const i=initOf();if(i&&i.on&&(i.round||1)===1){const idx=(i.order||[]).findIndex(o=>o.id===opts.tgt);if(idx>(i.turn||0))return prev(label+' (Assassinate: advantage)',bonus,parts,{...opts,adv:1})}
+  return prev(label,bonus,parts,opts)}})(rollD20);
