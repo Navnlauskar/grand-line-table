@@ -27,6 +27,10 @@ if(sub==='Elemental Weapon'){await attackHold();await press('ddBond','1');await 
 if(sub==='Six Powers'){const tk=await p.$$('[data-a=atk]');console.log('attack buttons',tk.length);await attack();if(LVL>=11){await press('ddShave');await attack()}}
 if(sub==='Fish-Man Karate'){await attack();await press('maFlurry');await press('ddArab','prone');if(LVL>=6)await press('ddTile')}
 if(sub==='New Kama Kenpo'){await attack();await press('maFlurry');if(LVL>=6){await p.evaluate(()=>{const i=initOf();put('table/state',{...SH.state,init:{...i,turn:1}})});await p.waitForTimeout(300);await press('ddClaw')}}
+if(cls==='barbarian'){await press('rageStart');await attack();await press('bsStrike');
+  if(sub==='Black Fist Style'){await press('bsDemon');if(LVL>=10){await p.evaluate(()=>{const i=initOf();put('table/state',{...SH.state,init:{...i,turn:1}})});await p.waitForTimeout(200);await p.evaluate(()=>{const i=initOf();put('table/state',{...SH.state,init:{...i,turn:0,round:2}})});await p.waitForTimeout(300);await press('bsSuplex');await press('bsBack')}}
+  if(sub==='Dragon Style'){await press('bsBreath');if(LVL>=6)await press('bsLeap');if(LVL>=10)await press('bsConq');if(LVL>=14)await press('bsEmp')}
+  if(sub==='Beast Style'){await press('bsPick');await press('bsComp');if(LVL>=6)await press('bsCoord');if(LVL>=10)await press('bsMaul')}}
 await p.waitForTimeout(500);
 console.log(await p.evaluate(n=>SH.log.slice(0,SH.log.length-n).reverse().map(e=>(e.who||'')+': '+e.label+(e.total!==''&&e.total!==undefined?' = '+e.total:'')+(e.crit?' [CRIT]':'')).join('\n'),n0));
 console.log('mons',await p.evaluate(()=>initOf().order.filter(o=>!o.pc).map(o=>o.name+' '+monsOf()[o.id].hp+(o.conds?' '+JSON.stringify(o.conds):'')).join(', ')),'| me',await p.evaluate(()=>myChar().hp+'/'+DV(myChar()).maxhp+' AC '+DV(myChar()).ac+' res '+JSON.stringify(myChar().res)));
